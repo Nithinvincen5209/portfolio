@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
 import {
@@ -28,8 +29,11 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------ */}
       {/* Hero                                                                */}
       {/* ------------------------------------------------------------------ */}
-      <section className="space-y-6">
-        <p className="chip">Available for Unity developer roles</p>
+      <section className="relative overflow-hidden rounded-xl border border-border bg-surface/50 p-6 sm:p-8">
+        {/* Decorative only: the grid stays behind the text and never traps clicks. */}
+        <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden />
+        <div className="relative z-10 space-y-6">
+          <p className="chip">Available for Unity developer roles</p>
 
         <div className="space-y-3">
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
@@ -83,6 +87,29 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
+
+        {/* Visual anchor: a real project frame, not a decorative gradient. */}
+        <figure className="relative z-10 overflow-hidden rounded-lg border border-border bg-bg">
+          <div className="relative aspect-video">
+            <Image
+              src="/media/galaxy-flex-1.png"
+              alt="Galaxy Flex gameplay: a neon-lit arena viewed from above"
+              fill
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              className="object-cover"
+              priority
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent"
+              aria-hidden
+            />
+            <figcaption className="absolute bottom-0 left-0 right-0 p-4 text-xs text-text">
+              <span className="chip !border-accentDim !text-accent">Shipped</span>
+              <span className="ml-2 block pt-1">Galaxy Flex — arena shooter</span>
+            </figcaption>
+          </div>
+        </figure>
+        </div>
       </section>
 
       {/* ------------------------------------------------------------------ */}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/projects";
 import Header from "@/components/Header";
@@ -57,11 +58,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Display face for headings only. Body text stays on the system stack so the
+// page still loads fast and reads like a developer's site rather than a brand
+// exercise; the font is self-hosted by next/font, no runtime request to Google.
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={display.variable}>
       <body className="min-h-screen bg-bg text-text antialiased">
         <a
           href="#main"

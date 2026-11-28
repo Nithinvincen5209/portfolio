@@ -16,11 +16,27 @@
     font-family: var(--font-sans);
   }
 
-  /* Headings use tight tracking so long project names do not look loose. */
+  /* Headings use tight tracking so long project names do not look loose. The
+     display face is applied here, not globally: body text stays on the system
+     stack for speed and for the plain, engineering-toned reading experience. */
   h1,
   h2,
   h3 {
+    font-family: var(--font-display), var(--font-sans);
     letter-spacing: -0.02em;
+  }
+
+  /* Hero surface: the same 24px / 120px lattice as the LinkedIn blueprint
+     banner, so the profile and the site read as one design. Faded upward so it
+     is texture behind the text rather than a pattern competing with it. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgb(77 163 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(77 163 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgb(77 163 255 / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(77 163 255 / 0.09) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
   }
 
   /* Visible focus for keyboard users only. */

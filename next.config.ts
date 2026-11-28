@@ -19,6 +19,22 @@ const config: NextConfig = {
       { source: "/clinical-tools", destination: "/work", permanent: true },
     ];
   },
+  async headers() {
+    return [
+      {
+        // The resume changes when the projects change. Without this, browsers
+        // keep serving a PDF they downloaded months ago from the same URL, and
+        // a recruiter sees the old claims while the site shows the new ones.
+        source: "/Nithin-Vincent-Unity-Developer-Resume-v2.pdf",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default config;

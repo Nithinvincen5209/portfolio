@@ -583,8 +583,10 @@ export const profile = {
     "from prototype through to a shipped Windows build.",
   /**
    * The hero paragraph. Derived from the downloadable resume so the two cannot
-   * drift: if this changes, `public/Nithin-Vincent-Unity-Developer-Resume.pdf`
-   * needs rebuilding to match.
+   * drift: if this changes, `public/Nithin-Vincent-Unity-Developer-Resume-v2.pdf`
+   * needs rebuilding to match. The `-v2` is deliberate — the first filename was
+   * cached by browsers that had already downloaded the old resume, so reusing it
+   * served them a stale file even after a fresh deploy.
    */
   summary:
     "Unity developer with eight months of professional experience building " +
@@ -597,7 +599,7 @@ export const profile = {
   github: "https://github.com/Nithinvincen5209",
   linkedin: "https://www.linkedin.com/in/nithin-vincent/",
   itch: "https://nitinvincent.itch.io",
-  resumePdf: "/Nithin-Vincent-Unity-Developer-Resume.pdf",
+  resumePdf: "/Nithin-Vincent-Unity-Developer-Resume-v2.pdf",
 } as const;
 
 /**

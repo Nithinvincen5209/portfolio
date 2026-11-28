@@ -25,7 +25,7 @@ const config: NextConfig = {
         // The resume changes when the projects change. Without this, browsers
         // keep serving a PDF they downloaded months ago from the same URL, and
         // a recruiter sees the old claims while the site shows the new ones.
-        source: "/Nithin-Vincent-Unity-Developer-Resume-v2.pdf",
+        source: "/Nithin-Vincent-Resume.pdf",
         headers: [
           {
             key: "Cache-Control",
